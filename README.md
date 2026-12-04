@@ -23,6 +23,7 @@ THEEnterprise.zm/
 └── README.md           # Documentation
 ```
 🛠️ **Tech Stack**
+
 HTML5 & CSS3: Custom grid layout, root CSS variables, and modern responsiveness.
 JavaScript (ES6+): Interactive client-side diagnostic console.
 Fonts: Fira Code (Monospace) & Inter (Sans-Serif) via Google Fonts.
