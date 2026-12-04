@@ -1,4 +1,4 @@
-## THEEnterprise.zm
+**THEEnterprise.zm**
 
 The official web platform repository for **Dsosnac-TEC-Enterprise**, delivering cybersecurity telemetry, operational threat intelligence, and project showcases.
 
