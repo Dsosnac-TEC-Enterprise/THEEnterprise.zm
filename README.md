@@ -36,10 +36,13 @@ cd THEEnterprise.zm
 ```
 2. Open index.html directly in any web browser, or launch a simple local development server:
    ```bash
-   Using Python 3
-python3 -m http.server 8000
+   python3 -m http.server 8000
 ```
-3. 
+3. Access the site locally at
+
+```bash
+http://localhost:8000.
+```
 
 
 
