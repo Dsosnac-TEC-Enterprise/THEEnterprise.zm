@@ -2,11 +2,11 @@
 
 The official web platform repository for **Dsosnac-TEC-Enterprise**, delivering cybersecurity telemetry, operational threat intelligence, and project showcases.
 
-## 🚀 Overview
+ 🚀 **Overview**
 
 THEEnterprise.zm hosts the lightweight, dark-themed static interface representing Dsosnac-TEC-Enterprise. Built with modern HTML5, CSS3, and native JavaScript, it provides high-contrast terminal diagnostics, enterprise solution overviews, and capability matrix displays.
 
-## 📁 Repository Structure
+ 📁 **Repository Structure**
 
 ```text
 THEEnterprise.zm/
@@ -22,12 +22,14 @@ THEEnterprise.zm/
 ├── package.json        # Project metadata
 └── README.md           # Documentation
 ```
-🛠️ Tech Stack
+🛠️ **Tech Stack**
 HTML5 & CSS3: Custom grid layout, root CSS variables, and modern responsiveness.
 JavaScript (ES6+): Interactive client-side diagnostic console.
 Fonts: Fira Code (Monospace) & Inter (Sans-Serif) via Google Fonts.
 Deployment: GitHub Pages via automated Actions workflow.
-🔧 Local Development Setup
+
+🔧 **Local Development Setup**
+
 To preview or work on this repository locally:
 1. Clone the repository
  ```bash
@@ -35,10 +37,10 @@ To preview or work on this repository locally:
 cd THEEnterprise.zm
 ```
 2. Open index.html directly in any web browser, or launch a simple local development server:
-   ```bash
+  ```bash
    python3 -m http.server 8000
-``'
-3. Access the site locally at
+```
+3. Access the site locally at:
 
 ```bash
 http://localhost:8000.
