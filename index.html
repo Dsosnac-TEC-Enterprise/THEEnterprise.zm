@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dsosnac-TEC-Enterprise | Next-Gen Software & Cyber Ops</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBg: '#0d1117',
+                        brandCard: '#161b22',
+                        brandBorder: '#30363d',
+                        neonGreen: '#00ff66',
+                        glowingCyan: '#00f0ff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow-cyan': 'glowCyan 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glowCyan: {
+                            '0%': { boxShadow: '0 0 15px rgba(0, 240, 255, 0.2)' },
+                            '100%': { boxShadow: '0 0 30px rgba(0, 240, 255, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Glowing & Grid Styles */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(48, 54, 61, 0.3) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(48, 54, 61, 0.3) 1px, transparent 1px);
+        }
+        .glow-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        .glow-text-green {
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.6), 0 0 20px rgba(0, 255, 102, 0.3);
+        }
+        .glow-border-cyan:hover {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+            border-color: #00f0ff;
+        }
+        .glow-border-green:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+            border-color: #00ff66;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="bg-brandBg text-slate-200 font-sans selection:bg-glowingCyan selection:text-black antialiased relative overflow-x-hidden">
+
+    <!-- Background Matrix / Mesh Effect Overlay -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none z-0 opacity-40"></div>
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-glowingCyan/10 rounded-full blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
+    <div class="fixed bottom-1/4 right-1/4 w-96 h-96 bg-neonGreen/10 rounded-full blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
+
+    <!-- 1. Navigation Bar -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-brandBg/80 border-b border-brandBorder/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-glowingCyan to-neonGreen p-0.5 shadow-lg shadow-glowingCyan/20">
+                        <div class="w-full h-full bg-brandBg rounded-[7px] flex items-center justify-center">
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-glowingCyan"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-wider text-white font-mono">
+                            Dsosnac<span class="text-glowingCyan">-TEC</span>
+                        </span>
+                        <span class="block text-[10px] font-mono tracking-widest text-slate-400 -mt-1 uppercase">Enterprise</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#hero" class="text-slate-300 hover:text-glowingCyan transition-colors duration-200">Home</a>
+                    <a href="#solutions" class="text-slate-300 hover:text-glowingCyan transition-colors duration-200">Solutions</a>
+                    <a href="#security-ops" class="text-slate-300 hover:text-glowingCyan transition-colors duration-200">Security Ops</a>
+                    <a href="#terminal" class="text-slate-300 hover:text-glowingCyan transition-colors duration-200">Console</a>
+                    <a href="#contact" class="text-slate-300 hover:text-glowingCyan transition-colors duration-200">Contact</a>
+                </div>
+
+                <!-- CTA Button & Mobile Toggle -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="openModal('portalModal')" class="relative group overflow-hidden rounded-lg p-[1px] focus:outline-none">
+                        <span class="absolute inset-0 bg-gradient-to-r from-glowingCyan to-neonGreen rounded-lg transition-all duration-300 group-hover:opacity-100 opacity-80"></span>
+                        <span class="relative px-5 py-2.5 rounded-[7px] bg-brandBg block font-mono text-xs font-semibold text-white group-hover:bg-transparent transition-colors duration-200">
+                            Launch Portal &rarr;
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden text-slate-400 hover:text-white focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brandCard/95 border-b border-brandBorder px-4 pt-3 pb-6 space-y-3 font-mono text-sm">
+            <a href="#hero" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-brandBorder text-slate-200">Home</a>
+            <a href="#solutions" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-brandBorder text-slate-200">Solutions</a>
+            <a href="#security-ops" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-brandBorder text-slate-200">Security Ops</a>
+            <a href="#terminal" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-brandBorder text-slate-200">Console</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-brandBorder text-slate-200">Contact</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section id="hero" class="relative z-10 pt-16 pb-24 lg:pt-28 lg:pb-36 border-b border-brandBorder/40 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-brandCard border border-brandBorder text-xs font-mono text-glowingCyan shadow-inner">
+                        <span class="w-2 h-2 rounded-full bg-neonGreen animate-ping"></span>
+                        <span>ENTERPRISE CYBER DEFENSE & SOFTWARE ARCHITECTURE</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Next-Gen Software Engineering & <span class="bg-gradient-to-r from-glowingCyan via-teal-300 to-neonGreen bg-clip-text text-transparent glow-text-cyan">Cyber Operations</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Dsosnac-TEC-Enterprise builds resilient cryptographic frameworks, real-time security monitoring clusters, and high-performance neural architecture solutions tailored for critical enterprise infrastructure.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4 font-mono">
+                        <a href="#solutions" class="w-full sm:w-auto px-8 py-4 rounded-lg bg-glowingCyan text-brandBg font-bold hover:bg-cyan-300 transition-all duration-200 shadow-lg shadow-glowingCyan/25 flex items-center justify-center space-x-2">
+                            <span>Explore Frameworks</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-lg bg-brandCard border border-brandBorder text-slate-200 font-semibold hover:border-neonGreen hover:text-neonGreen transition-all duration-200 flex items-center justify-center space-x-2">
+                            <i data-lucide="terminal" class="w-4 h-4"></i>
+                            <span>Contact Ops</span>
+                        </a>
+                    </div>
+
+                    <!-- Metrics Badges -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-brandBorder/40 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl lg:text-3xl font-extrabold text-white font-mono">99.99%</p>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-mono">System Uptime</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl lg:text-3xl font-extrabold text-neonGreen font-mono">&lt; 1.2ms</p>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-mono">Threat Detection</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl lg:text-3xl font-extrabold text-glowingCyan font-mono">256-bit</p>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-mono">Post-Quantum Tech</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Decorative Graphic -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-2xl bg-gradient-to-br from-brandCard to-brandBg border border-brandBorder/80 p-6 shadow-2xl flex flex-col justify-between overflow-hidden group">
+                        <!-- Holographic Ring Effects -->
+                        <div class="absolute -top-12 -right-12 w-40 h-40 bg-glowingCyan/20 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-neonGreen/20 rounded-full blur-2xl"></div>
+
+                        <!-- Header Bar -->
+                        <div class="flex items-center justify-between border-b border-brandBorder/60 pb-3 font-mono text-xs text-slate-400">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                            </div>
+                            <span class="text-glowingCyan">SEC-GRID-v4.0.8</span>
+                        </div>
+
+                        <!-- Center Dynamic Radar/Core -->
+                        <div class="my-auto py-8 flex flex-col items-center justify-center relative">
+                            <div class="w-48 h-48 rounded-full border-2 border-dashed border-glowingCyan/40 flex items-center justify-center animate-[spin_20s_linear_infinite] relative">
+                                <div class="w-36 h-36 rounded-full border border-neonGreen/40 flex items-center justify-center animate-[spin_12s_linear_infinite_reverse]">
+                                    <div class="w-24 h-24 rounded-full bg-brandCard/90 border border-brandBorder flex items-center justify-center shadow-lg shadow-glowingCyan/10">
+                                        <i data-lucide="cpu" class="w-10 h-10 text-glowingCyan"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 text-center font-mono text-xs">
+                                <span class="text-slate-400">STATUS: </span>
+                                <span class="text-neonGreen font-semibold">ALL SYSTEMS NOMINAL</span>
+                            </div>
+                        </div>
+
+                        <!-- Code / Data Stream Preview -->
+                        <div class="bg-black/60 rounded-lg p-3 font-mono text-[11px] text-slate-400 space-y-1 border border-brandBorder/40">
+                            <div class="flex justify-between text-slate-500">
+                                <span>AGENT_01</span>
+                                <span>SYNCING...</span>
+                            </div>
+                            <p class="text-neonGreen">&gt; INITIALIZING AURUM-9 MONITORING...</p>
+                            <p class="text-glowingCyan">&gt; CRYPTRUS2.0 ENCRYPTION KEYS VERIFIED</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Flagship Solutions Grid -->
+    <section id="solutions" class="relative z-10 py-24 border-b border-brandBorder/40 bg-brandBg/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs font-mono uppercase tracking-widest text-neonGreen">Core Technical Architecture</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Flagship Enterprise Solutions</p>
+                <p class="text-slate-400 text-sm sm:text-base">Purpose-built cyber protection frameworks, cryptographic engines, and scalable network architectures engineered for critical environments.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card 1: Aurum-9 -->
+                <div class="bg-brandCard border border-brandBorder rounded-xl p-8 hover:border-glowingCyan transition-all duration-300 group glow-border-cyan flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-glowingCyan/10 border border-glowingCyan/30 flex items-center justify-center text-glowingCyan group-hover:bg-glowingCyan group-hover:text-brandBg transition-colors duration-300">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-brandBg border border-brandBorder text-glowingCyan">v9.4 Active</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-glowingCyan transition-colors">Aurum-9</h3>
+                        <p class="text-sm font-mono text-neonGreen/90 mb-4">Cybersecurity Framework & Real-Time Monitoring</p>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Comprehensive continuous threat monitoring engine designed to audit, detect, and mitigate anomalous network telemetry across hybrid-cloud infrastructures with near-zero latency.
+                        </p>
+                    </div>
+                    <ul class="border-t border-brandBorder/60 pt-4 space-y-2 text-xs font-mono text-slate-300">
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen"></i>
+                            <span>AI-driven anomaly detection matrix</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen"></i>
+                            <span>Automated incident response playbooks</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Aegis-X -->
+                <div class="bg-brandCard border border-brandBorder rounded-xl p-8 hover:border-neonGreen transition-all duration-300 group glow-border-green flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center text-neonGreen group-hover:bg-neonGreen group-hover:text-brandBg transition-colors duration-300">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-brandBg border border-brandBorder text-neonGreen">Enterprise Shield</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-neonGreen transition-colors">Aegis-X</h3>
+                        <p class="text-sm font-mono text-glowingCyan mb-4">Advanced Threat Protection & Active Defense</p>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Next-generation endpoint protection featuring zero-day intrusion defense, honeypot traps, and active countermeasure deployments for perimeter integrity.
+                        </p>
+                    </div>
+                    <ul class="border-t border-brandBorder/60 pt-4 space-y-2 text-xs font-mono text-slate-300">
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-glowingCyan"></i>
+                            <span>Zero-day exploit neutralization</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-glowingCyan"></i>
+                            <span>Isolated sandbox threat detonator</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: CrypTrus2.0 -->
+                <div class="bg-brandCard border border-brandBorder rounded-xl p-8 hover:border-glowingCyan transition-all duration-300 group glow-border-cyan flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-glowingCyan/10 border border-glowingCyan/30 flex items-center justify-center text-glowingCyan group-hover:bg-glowingCyan group-hover:text-brandBg transition-colors duration-300">
+                                <i data-lucide="lock" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-brandBg border border-brandBorder text-glowingCyan">Post-Quantum</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-glowingCyan transition-colors">CrypTrus2.0</h3>
+                        <p class="text-sm font-mono text-neonGreen/90 mb-4">Cryptographic Verification & Data Security</p>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Military-grade cryptography protocol providing end-to-end data validation, zero-knowledge proofs, and tamper-evident ledger integrity for mission-critical storage.
+                        </p>
+                    </div>
+                    <ul class="border-t border-brandBorder/60 pt-4 space-y-2 text-xs font-mono text-slate-300">
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen"></i>
+                            <span>Zero-Knowledge cryptographic authentication</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen"></i>
+                            <span>Hardware-secured key management</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Custom Software & Infrastructure -->
+                <div class="bg-brandCard border border-brandBorder rounded-xl p-8 hover:border-neonGreen transition-all duration-300 group glow-border-green flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center text-neonGreen group-hover:bg-neonGreen group-hover:text-brandBg transition-colors duration-300">
+                                <i data-lucide="network" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-brandBg border border-brandBorder text-neonGreen">Custom Build</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-neonGreen transition-colors">Custom Software & Network</h3>
+                        <p class="text-sm font-mono text-glowingCyan mb-4">Bespoke Enterprise Systems & Infrastructure</p>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Tailor-made backend architecture, distributed systems, resilient mesh networks, and high-frequency data pipelines designed for global operational scales.
+                        </p>
+                    </div>
+                    <ul class="border-t border-brandBorder/60 pt-4 space-y-2 text-xs font-mono text-slate-300">
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-glowingCyan"></i>
+                            <span>Distributed microservices & Kubernetes mesh</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-glowingCyan"></i>
+                            <span>High-concurrency database architecture</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Security Operations & Intelligence Briefing Section -->
+    <section id="security-ops" class="relative z-10 py-24 border-b border-brandBorder/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Section Left Description -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brandCard border border-brandBorder text-xs font-mono text-neonGreen">
+                        <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                        <span>OPERATIONAL INTELLIGENCE</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                        Terminal-Grade Security Analysis & Offensive Defense Models
+                    </h2>
+
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Our Security Operations Center (SOC) framework unifies offensive threat modeling with dynamic defensive automation. We continuously assess system vulnerability vector metrics to ensure zero disruption.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start space-x-4 p-4 rounded-lg bg-brandCard border border-brandBorder/80">
+                            <div class="p-2 rounded bg-glowingCyan/10 text-glowingCyan mt-1">
+                                <i data-lucide="terminal-square" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-semibold text-base font-mono">Terminal Telemetry Analysis</h3>
+                                <p class="text-slate-400 text-xs mt-1">Direct kernel-level packet inspection and live memory diagnostics to identify subtle malicious injections.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 rounded-lg bg-brandCard border border-brandBorder/80">
+                            <div class="p-2 rounded bg-neonGreen/10 text-neonGreen mt-1">
+                                <i data-lucide="shield-off" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-semibold text-base font-mono">Proactive Penetration Testing</h3>
+                                <p class="text-slate-400 text-xs mt-1">Automated red-teaming simulations and chaos engineering to harden infrastructure against advanced persistent threats (APTs).</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 rounded-lg bg-brandCard border border-brandBorder/80">
+                            <div class="p-2 rounded bg-glowingCyan/10 text-glowingCyan mt-1">
+                                <i data-lucide="server" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-semibold text-base font-mono">Infrastructure Node Monitoring</h3>
+                                <p class="text-slate-400 text-xs mt-1">Global latency mapping, server health checks, and decentralized node failover protocol management.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Right Interactive Graphic / Status Dashboard -->
+                <div class="lg:col-span-6">
+                    <div class="bg-brandCard border border-brandBorder rounded-xl p-6 shadow-2xl relative">
+                        <div class="flex items-center justify-between border-b border-brandBorder pb-4 mb-4 font-mono text-xs">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="radio" class="w-4 h-4 text-neonGreen animate-pulse"></i>
+                                <span class="text-white font-bold">SOC BROADCAST FEED</span>
+                            </div>
+                            <span class="text-slate-400">NODE: ZM-LUS-01</span>
+                        </div>
+
+                        <!-- Live Metrics Breakdown -->
+                        <div class="grid grid-cols-2 gap-4 mb-6 font-mono text-xs">
+                            <div class="p-4 rounded-lg bg-brandBg border border-brandBorder">
+                                <p class="text-slate-500 mb-1">NETWORK LOAD</p>
+                                <div class="flex justify-between items-end">
+                                    <span class="text-lg font-bold text-glowingCyan">42.8 GB/s</span>
+                                    <span class="text-neonGreen">NORMAL</span>
+                                </div>
+                                <div class="w-full bg-brandBorder h-1.5 rounded-full mt-2 overflow-hidden">
+                                    <div class="bg-glowingCyan h-full w-[45%]"></div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-lg bg-brandBg border border-brandBorder">
+                                <p class="text-slate-500 mb-1">THREAT DEFLECTION</p>
+                                <div class="flex justify-between items-end">
+                                    <span class="text-lg font-bold text-neonGreen">14,209 / hr</span>
+                                    <span class="text-neonGreen">100% BLOCKED</span>
+                                </div>
+                                <div class="w-full bg-brandBorder h-1.5 rounded-full mt-2 overflow-hidden">
+                                    <div class="bg-neonGreen h-full w-[100%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Defensive Topology Wireframe Visual -->
+                        <div class="bg-black/50 border border-brandBorder/60 rounded-lg p-4 font-mono text-xs space-y-3">
+                            <div class="flex justify-between items-center text-slate-400">
+                                <span>TOPOLOGY MAP</span>
+                                <span class="text-glowingCyan">ENCRYPTION: AES-GCM-256</span>
+                            </div>
+                            
+                            <div class="space-y-2 text-[11px]">
+                                <div class="flex items-center justify-between p-2 rounded bg-brandBg/80 border border-brandBorder/40">
+                                    <span class="text-slate-300">Gateway Lusaka-HQ (196.201.2.14)</span>
+                                    <span class="text-neonGreen font-semibold">SECURE</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded bg-brandBg/80 border border-brandBorder/40">
+                                    <span class="text-slate-300">Aurum-9 Cluster Node #04</span>
+                                    <span class="text-neonGreen font-semibold">ACTIVE MONITORING</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded bg-brandBg/80 border border-brandBorder/40">
+                                    <span class="text-slate-300">Aegis-X Honeypot Sector B</span>
+                                    <span class="text-glowingCyan font-semibold">LISTENING</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Terminal / Status Console Preview -->
+    <section id="terminal" class="relative z-10 py-24 border-b border-brandBorder/40 bg-brandBg/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-xs font-mono uppercase tracking-widest text-glowingCyan mb-2">Live Interactive Console</h2>
+                <p class="text-3xl font-extrabold text-white">Simulated Ops Terminal</p>
+                <p class="text-slate-400 text-sm mt-2">Run diagnostic routines, ping nodes, and inspect active module states.</p>
+            </div>
+
+            <!-- Terminal Window -->
+            <div class="bg-black/90 rounded-xl border border-brandBorder shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
+                <!-- Terminal Header Bar -->
+                <div class="bg-brandCard px-4 py-3 border-b border-brandBorder flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                        <span class="ml-3 text-slate-400 text-xs hidden sm:inline">dsosnac-ops@THEEnterprise.zm:~</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-slate-400 text-xs">
+                        <span class="flex items-center space-x-1">
+                            <span class="w-2 h-2 rounded-full bg-neonGreen"></span>
+                            <span>CONNECTED</span>
+                        </span>
+                        <button onclick="clearTerminal()" class="hover:text-white transition-colors" title="Clear Console">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Terminal Body Logs -->
+                <div id="terminalOutput" class="p-6 h-80 overflow-y-auto space-y-2 text-slate-300 font-mono">
+                    <p class="text-slate-500">// Welcome to Dsosnac-TEC-Enterprise Interactive Terminal v2.4</p>
+                    <p class="text-slate-500">// Type <span class="text-neonGreen">'help'</span> for a list of operational commands.</p>
+                    <p class="text-glowingCyan">&gt; SYSTEM INIT COMPLETE. Enterprise Grid Online.</p>
+                </div>
+
+                <!-- Terminal Command Quick Buttons Bar -->
+                <div class="bg-brandCard/60 border-t border-brandBorder px-4 py-2 flex flex-wrap gap-2 text-xs">
+                    <span class="text-slate-400 self-center">Quick Run:</span>
+                    <button onclick="runCommand('help')" class="px-2.5 py-1 rounded bg-brandBg border border-brandBorder hover:border-glowingCyan text-glowingCyan font-mono">help</button>
+                    <button onclick="runCommand('status')" class="px-2.5 py-1 rounded bg-brandBg border border-brandBorder hover:border-neonGreen text-neonGreen font-mono">status</button>
+                    <button onclick="runCommand('ping')" class="px-2.5 py-1 rounded bg-brandBg border border-brandBorder hover:border-glowingCyan text-glowingCyan font-mono">ping</button>
+                    <button onclick="runCommand('solutions')" class="px-2.5 py-1 rounded bg-brandBg border border-brandBorder hover:border-glowingCyan text-slate-300 font-mono">solutions</button>
+                </div>
+
+                <!-- Terminal Input Form -->
+                <form id="terminalForm" onsubmit="handleTerminalSubmit(event)" class="border-t border-brandBorder bg-black flex items-center px-4 py-3">
+                    <span class="text-neonGreen mr-2 font-bold">&gt;</span>
+                    <input type="text" id="terminalInput" class="w-full bg-transparent text-white focus:outline-none font-mono text-sm placeholder-slate-600" placeholder="Enter command (e.g. status, ping, help)..." autocomplete="off">
+                    <button type="submit" class="text-glowingCyan hover:text-white ml-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contact Ops & Location Section -->
+    <section id="contact" class="relative z-10 py-24 border-b border-brandBorder/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact Info Left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="text-xs font-mono uppercase tracking-widest text-neonGreen">Direct Encryption Link</h2>
+                    <p class="text-3xl font-extrabold text-white">Establish Operational Contact</p>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Ready to integrate Dsosnac-TEC enterprise frameworks into your organization's stack? Connect directly with our cyber engineering unit in Lusaka, Zambia.
+                    </p>
+
+                    <div class="space-y-4 font-mono text-xs pt-4">
+                        <div class="flex items-center space-x-3 text-slate-300">
+                            <div class="p-2.5 rounded-lg bg-brandCard border border-brandBorder text-glowingCyan">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-slate-400 text-[10px]">HEADQUARTERS</p>
+                                <p class="text-white text-sm">Lusaka, Zambia</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 text-slate-300">
+                            <div class="p-2.5 rounded-lg bg-brandCard border border-brandBorder text-neonGreen">
+                                <i data-lucide="git-branch" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-slate-400 text-[10px]">REPOSITORY</p>
+                                <p class="text-neonGreen text-sm font-bold">THEEnterprise.zm</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 text-slate-300">
+                            <div class="p-2.5 rounded-lg bg-brandCard border border-brandBorder text-glowingCyan">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-slate-400 text-[10px]">SECURE EMAIL</p>
+                                <p class="text-white text-sm">ops@dsosnac-tec.zm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Right -->
+                <div class="lg:col-span-7 bg-brandCard border border-brandBorder rounded-xl p-8 shadow-xl">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                          <label class="block text-xs font-mono text-slate-400 mb-2">OPERATOR NAME</label>
+                                <input type="text" required class="w-full bg-brandBg border border-brandBorder rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-glowingCyan font-mono" placeholder="Commander Jane Doe">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-2">WORK EMAIL</label>
+                                <input type="email" required class="w-full bg-brandBg border border-brandBorder rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-glowingCyan font-mono" placeholder="jane@enterprise.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-2">FRAMEWORK INTEREST</label>
+                            <select class="w-full bg-brandBg border border-brandBorder rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-glowingCyan font-mono">
+                                <option value="aurum">Aurum-9 (Cybersecurity Monitoring)</option>
+                                <option value="aegis">Aegis-X (Threat Protection)</option>
+                                <option value="cryptrus">CrypTrus2.0 (Cryptographic Verification)</option>
+                                <option value="custom">Custom Network & Software Build</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-2">OPERATIONAL REQUIREMENTS</label>
+                            <textarea rows="4" required class="w-full bg-brandBg border border-brandBorder rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-glowingCyan font-mono" placeholder="Describe deployment targets or system architecture specs..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-lg bg-gradient-to-r from-glowingCyan to-neonGreen text-brandBg font-mono font-bold text-sm tracking-wider uppercase hover:opacity-90 transition-opacity shadow-lg shadow-glowingCyan/20">
+                            Transmit Encrypted Message
+                        </button>
+                    </form>
+                    <div id="contactSuccess" class="hidden mt-4 p-4 rounded-lg bg-neonGreen/10 border border-neonGreen text-neonGreen font-mono text-xs text-center">
+                        ✓ Transmission Received. Encryption verified. Ops team notified.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="relative z-10 bg-brandBg border-t border-brandBorder/60 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand Info -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="shield-alert" class="w-6 h-6 text-glowingCyan"></i>
+                        <span class="text-lg font-bold font-mono text-white">Dsosnac-TEC-Enterprise</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+                        High-tech software architecture, real-time threat response platforms, and quantum-resistant cryptographic systems engineered in Lusaka, Zambia.
+                    </p>
+                    <p class="text-xs font-mono text-neonGreen">
+                        Repository: <a href="https://github.com" target="_blank" class="underline hover:text-glowingCyan">THEEnterprise.zm</a>
+                    </p>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <p class="text-xs font-mono text-white uppercase tracking-wider mb-4">Architecture</p>
+                    <ul class="space-y-2 text-xs font-mono text-slate-400">
+                        <li><a href="#solutions" class="hover:text-glowingCyan transition-colors">Aurum-9 Framework</a></li>
+                        <li><a href="#solutions" class="hover:text-glowingCyan transition-colors">Aegis-X Defense</a></li>
+                        <li><a href="#solutions" class="hover:text-glowingCyan transition-colors">CrypTrus2.0 Engine</a></li>
+                        <li><a href="#solutions" class="hover:text-glowingCyan transition-colors">Custom Infrastructure</a></li>
+                    </ul>
+                </div>
+
+                <!-- Operations Info -->
+                <div>
+                    <p class="text-xs font-mono text-white uppercase tracking-wider mb-4">Location & Ops</p>
+                    <ul class="space-y-2 text-xs font-mono text-slate-400">
+                        <li class="flex items-center space-x-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-neonGreen"></i>
+                            <span>Lusaka, Zambia</span>
+                        </li>
+                        <li class="flex items-center space-x-1.5">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-glowingCyan"></i>
+                            <span>24/7 SOC Operations</span>
+                        </li>
+                        <li class="flex items-center space-x-1.5">
+                            <i data-lucide="github" class="w-3.5 h-3.5 text-slate-300"></i>
+                            <span>THEEnterprise.zm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="border-t border-brandBorder/40 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-500">
+                <p>&copy; 2026 Dsosnac-TEC-Enterprise. All rights reserved.</p>
+                <p class="mt-2 sm:mt-0 text-slate-400">
+                    Built for <span class="text-glowingCyan font-semibold">THEEnterprise.zm</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Launch Portal Modal -->
+    <div id="portalModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="bg-brandCard border border-brandBorder rounded-xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="closeModal('portalModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="flex items-center space-x-3 mb-4">
+                <i data-lucide="lock" class="w-6 h-6 text-glowingCyan"></i>
+                <h3 class="text-lg font-mono font-bold text-white">Dsosnac Portal Access</h3>
+            </div>
+            <p class="text-xs text-slate-400 mb-6 font-mono">
+                Authenticating session with THEEnterprise.zm security node... Please provide key credentials.
+            </p>
+            <div class="space-y-4 font-mono text-xs">
+                <div>
+                    <label class="block text-slate-400 mb-1">OPERATOR ID</label>
+                    <input type="text" class="w-full bg-brandBg border border-brandBorder rounded px-3 py-2 text-white focus:outline-none focus:border-neonGreen" placeholder="DS-89201">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">SECURITY TOKEN</label>
+                    <input type="password" class="w-full bg-brandBg border border-brandBorder rounded px-3 py-2 text-white focus:outline-none focus:border-neonGreen" placeholder="••••••••••••">
+                </div>
+                <button onclick="simulatePortalLogin()" class="w-full py-3 rounded bg-glowingCyan text-brandBg font-bold uppercase tracking-wider hover:bg-cyan-300 transition-colors">
+                    Authenticate Session
+                </button>
+            </div>
+            <div id="portalStatus" class="hidden mt-4 text-center font-mono text-xs text-neonGreen">
+                ✓ Credentials verified. Redirecting to SOC dashboard...
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Terminal Interactive Logic
+        const terminalOutput = document.getElementById('terminalOutput');
+        const terminalInput = document.getElementById('terminalInput');
+
+        function appendToTerminal(text, colorClass = 'text-slate-300') {
+            const p = document.createElement('p');
+            p.className = colorClass;
+            p.innerHTML = text;
+            terminalOutput.appendChild(p);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function runCommand(cmd) {
+            const cleanCmd = cmd.trim().toLowerCase();
+            appendToTerminal(`&gt; ${cmd}`, 'text-glowingCyan font-bold');
+
+            switch(cleanCmd) {
+                case 'help':
+                    appendToTerminal('Available System Commands:', 'text-neonGreen');
+                    appendToTerminal('  <span class="text-white">status</span>    - Display health status of all enterprise frameworks');
+                    appendToTerminal('  <span class="text-white">ping</span>      - Test connection to Lusaka Primary Security Node');
+                    appendToTerminal('  <span class="text-white">solutions</span> - List active Dsosnac-TEC deployments');
+                    appendToTerminal('  <span class="text-white">clear</span>     - Clear output buffer');
+                    break;
+                case 'status':
+                    appendToTerminal('[+] Checking Aurum-9 Framework... <span class="text-neonGreen">OPERATIONAL</span>');
+                    appendToTerminal('[+] Checking Aegis-X Threat Protection... <span class="text-neonGreen">ACTIVE</span>');
+                    appendToTerminal('[+] Checking CrypTrus2.0 Cryptographic Engine... <span class="text-neonGreen">VERIFIED</span>');
+                    appendToTerminal('[+] Primary Node: Lusaka, Zambia (THEEnterprise.zm) - Latency 0.8ms');
+                    break;
+                case 'ping':
+                    appendToTerminal('PING node.lusaka.THEEnterprise.zm (196.201.2.14): 56 data bytes');
+                    appendToTerminal('64 bytes from 196.201.2.14: icmp_seq=0 ttl=64 time=0.84 ms');
+                    appendToTerminal('64 bytes from 196.201.2.14: icmp_seq=1 ttl=64 time=0.91 ms');
+                    appendToTerminal('--- node.lusaka.THEEnterprise.zm ping statistics ---');
+                    appendToTerminal('2 packets transmitted, 2 received, 0% packet loss, time 1002ms');
+                    break;
+                case 'solutions':
+                    appendToTerminal('Active Flagship Solutions:', 'text-glowingCyan');
+                    appendToTerminal('  1. Aurum-9 Framework (Monitoring)');
+                    appendToTerminal('  2. Aegis-X (Threat Shield & Defense)');
+                    appendToTerminal('  3. CrypTrus2.0 (Post-Quantum Cryptography)');
+                    appendToTerminal('  4. Custom Network & Microservices Architecture');
+                    break;
+                case 'clear':
+                    clearTerminal();
+                    break;
+                default:
+                    appendToTerminal(`Command not recognized: '${cleanCmd}'. Type <span class="text-neonGreen">'help'</span> for assistance.`, 'text-red-400');
+            }
+        }
+
+        function handleTerminalSubmit(event) {
+            event.preventDefault();
+            const val = terminalInput.value;
+            if (val) {
+                runCommand(val);
+                terminalInput.value = '';
+            }
+        }
+
+        function clearTerminal() {
+            terminalOutput.innerHTML = '<p class="text-slate-500">// Terminal output cleared.</p>';
+        }
+
+        // Contact Form Handling
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const successBox = document.getElementById('contactSuccess');
+            successBox.classList.remove('hidden');
+            document.getElementById('contactForm').reset();
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 6000);
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function simulatePortalLogin() {
+            const status = document.getElementById('portalStatus');
+            status.classList.remove('hidden');
+            setTimeout(() => {
+                status.classList.add('hidden');
+                closeModal('portalModal');
+            }, 2500);
+        }
+    </script>
+</body>
+  </html>
+          
