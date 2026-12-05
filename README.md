@@ -32,6 +32,7 @@ Deployment: GitHub Pages via automated Actions workflow.
 🔧 **Local Development Setup**
 
 To preview or work on this repository locally:
+
 1. Clone the repository
  ```bash
    git clone https://github.com/Dsosnac-TEC-Enterprise/THEEnterprise.zm.git
@@ -44,8 +45,10 @@ cd THEEnterprise.zm
 3. Access the site locally at:
 
 ```bash
-http://localhost:8000.
+http://localhost:8000
 ```
+📜 **License**
+This project is licensed under the MIT License - see the LICENSE file for details
 
 
 
